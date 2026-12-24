@@ -1,0 +1,20 @@
+services:
+  - type: web
+    name: tomato-live-backend
+    runtime: python
+    buildCommand: pip install -r requirements.txt
+    startCommand: uvicorn app.main:app --host 0.0.0.0 --port $PORT --workers 1
+    healthCheckPath: /health
+    envVars:
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PAYMENT_WEBHOOK_SECRET
+        value: whsec_aiopen_r2_test
+      - key: ENABLE_EVAL_ACTORS
+        value: "true"
+      - key: DATABASE_PATH
+        value: data/tomato.sqlite3
+      - key: ENABLE_RATE_LIMITS
+        value: "true"
+      - key: PYTHON_VERSION
+        value: 3.12.9
